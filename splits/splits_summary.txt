@@ -1,0 +1,82 @@
+seed=2026, total=11637, defect=7375, normal=4262, label_changed=265
+
+[split x label]
+label     0     1    All
+split                   
+conf    638  1103   1741
+test    639  1106   1745
+train  2345  4057   6402
+val     640  1109   1749
+All    4262  7375  11637
+
+[split x vendor]
+vendor     A     B     C     D
+split                         
+conf     474   427   341   499
+test     476   426   342   501
+train   1751  1566  1252  1833
+val      478   429   342   500
+
+[split x vendor x label (vendor A both labels)]
+vendor    A          B      C           D
+label     0    1     0   1  0     1     1
+split                                    
+conf    230  244   408  19  0   341   499
+test    230  246   409  17  0   342   501
+train   844  907  1500  66  1  1251  1833
+val     231  247   409  20  0   342   500
+
+[split x defect type (multi-label, sample counted per type)]
+dtype  납금감/핀홀    납볼    냉납  미납   미삽  밀림    쇼트   일어섬   All
+split                                                   
+conf      159   151   201  12  111   9   235   316  1194
+test      160   153   199  11  113   7   236   320  1199
+train     584   555   743  34  421  26   863  1166  4392
+val       159   151   200  10  107   8   234   321  1190
+All      1062  1010  1343  67  752  50  1568  2123  7975
+
+[folder x label]
+label                        0     1
+folder_type folder_label            
+납금감/핀홀      불량               0  1062
+            정상             504    41
+납볼          불량               0  1010
+            정상             635    27
+냉납          불량               1  1338
+            정상             788    83
+쇼트          불량               0  1568
+            정상             981    51
+일어섬         불량               0  2133
+            정상            1353    62
+
+[label changed]
+folder_label  folder_type  defect_types
+불량            냉납                            1
+정상            납금감/핀홀       미삽              41
+              납볼           미납               1
+                           미삽              26
+              냉납           미삽              83
+              쇼트           미삽              51
+              일어섬          미납              18
+                           미삽              43
+                           밀림               1
+
+[samples with multiple defect types]
+defect_types
+미삽|일어섬          238
+납금감/핀홀|미삽        82
+납볼|미삽            73
+냉납|미삽            70
+미삽|쇼트            40
+밀림|일어섬           38
+미납|일어섬           17
+냉납|미납            13
+납금감/핀홀|미납         6
+미납|쇼트             6
+납볼|미납             3
+냉납|일어섬            3
+미납|미삽|일어섬         2
+납금감/핀홀|미납|미삽      1
+냉납|밀림|일어섬         1
+미삽|밀림|일어섬         1
+냉납|밀림             1
