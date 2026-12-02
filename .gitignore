@@ -1,0 +1,37 @@
+# ── 개인 제출 문서 (이름·학번 포함) ──
+/docs/2026-2 데이터분석 보고서.hwpx
+/docs/2026-2 데이터분석보고서 기획안(최수지(2392035)).hwpx
+/docs/2026-2 데이터분석보고서 기획안(최수지(2392035)).pdf
+/docs/2026-2 데이터분석보고서 제출 신청(최수지(2392035)).hwpx
+/docs/2026-2 데이터분석보고서 제출 신청(최수지(2392035)).pdf
+
+# ── 원본 데이터 (AI-Hub, 재배포 금지·대용량) ──
+/data
+
+# ── 분석 산출물 캐시 (코드로 재생성 가능) ──
+/outputs/
+*.parquet
+*.npy
+*.npz
+*.pt
+*.pth
+*.ckpt
+
+# ── Python ──
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ipynb_checkpoints/
+.venv/
+venv/
+.env
+
+# ── 에이전트 작업 공간 ──
+/.superpowers/
+
+# ── OS·에디터 ──
+Thumbs.db
+desktop.ini
+.DS_Store
+.vscode/
+~$*
