@@ -78,7 +78,7 @@ def build(out_dir: Path = ROOT / "outputs" / "yolo_export") -> Path:
         (base / "labels" / r.split / f"{r.stem}.txt").write_text("\n".join(lines) + ("\n" if lines else ""))
     m[["stem", "split", "label", "vendor", "date", "folder_type", "defect_types", "n_bbox"]].to_csv(
         base / "meta.csv", index=False, encoding="utf-8")
-    (base / "classes.json").write_text(json.dumps({"names": CLASSES, "ko": list(KO_TO_EN)}, ensure_ascii=False))
+    (base / "classes.json").write_text(json.dumps({"names": CLASSES, "ko": list(KO_TO_EN)}, ensure_ascii=False), encoding="utf-8")
 
     zpath = out_dir / "smt_yolo.zip"
     with zipfile.ZipFile(zpath, "w", zipfile.ZIP_STORED) as z:  # jpg는 압축 이득이 없음
