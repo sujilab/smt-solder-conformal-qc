@@ -1,0 +1,2 @@
+stem,split,folder,box_classes,reason
+SD_DEF_CC_C_20250906-153447_01091,train,불량_냉납,정상_냉납,라벨 불일치(폴더=불량 / 박스=정상_냉납). 이미지로 불량 여부 판정 불가. 전문가 재라벨 필요

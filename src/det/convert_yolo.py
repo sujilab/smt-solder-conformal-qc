@@ -6,6 +6,7 @@
   smt_yolo/meta.csv                                  (stem, split, label, vendor, folder_type, defect_types, n_bbox)
   smt_yolo/classes.json
 
+splits/exclude.csv의 샘플(라벨 불일치 1건)은 넣지 않는다 → 11,636장.
 정상 박스(`정상_*`)는 학습하지 않는다(배경). 단일 클래스 라벨은 Colab에서 클래스 번호를 0으로 바꿔 만든다.
 
 실행: python src/det/convert_yolo.py
@@ -21,6 +22,8 @@ from pathlib import Path
 import pandas as pd
 
 ROOT = Path(__file__).resolve().parents[2]
+sys.path.insert(0, str(ROOT / "src"))
+from exclusions import drop_excluded  # noqa: E402
 
 # YOLO 클래스 순서 (영문 이름: Colab 그림에서 한글 글꼴 깨짐 방지)
 KO_TO_EN = {
@@ -62,7 +65,7 @@ def sample_to_yolo(json_path, single=False) -> list[str]:
 
 
 def build(out_dir: Path = ROOT / "outputs" / "yolo_export") -> Path:
-    m = pd.read_csv(ROOT / "splits" / "splits.csv")
+    m = drop_excluded(pd.read_csv(ROOT / "splits" / "splits.csv"))  # 라벨 불일치 샘플 배제
     base = out_dir / "smt_yolo"
     if base.exists():
         shutil.rmtree(base)
