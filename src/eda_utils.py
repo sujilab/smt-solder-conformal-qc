@@ -34,16 +34,20 @@ SENSOR_KO = {
     "noise": "소음",
 }
 
-# dataviz 검증 통과 팔레트(light, #ffffff). 정상/불량: slot1/2, 업체: aqua·violet·yellow·magenta 순서
+# dataviz 검증 통과 팔레트(light, #ffffff), 채도를 낮춘 버전. 정상 = 파랑, 불량 = 주황, 업체: 회청록·보라·황토·청록 순서
 PALETTE = {
-    "label": {0: "#257de0", 1: "#f47230"},
+    "label": {0: "#527DA5", 1: "#D98258"},
     "label_name": {0: "정상", 1: "불량"},
-    "vendor": {"A": "#00b894", "B": "#6a4ce2", "C": "#f2a600", "D": "#ee7fac"},
+    "vendor": {"A": "#638F8A", "B": "#9665CE", "C": "#D9A63A", "D": "#1EADB0"},
     "ink": "#191919",
     "ink2": "#666666",
     "grid": "#e7e7e7",
     "axis": "#c2c2c2",
-    "neutral": "#9c9c9c",
+    "neutral": "#9B9DA0",
+    "bbox": "#f47230",  # 이미지 위 불량 바운딩박스 선 색
+    # 불량 계열 순차 색(연함 → 진함)과 상관 행렬용 양극 색
+    "defect_ramp": ["#F6DED2", "#EBB396", "#D98258", "#A85A36"],
+    "diverge": ("#3F6B94", "#C9693E"),
 }
 
 
